@@ -1,6 +1,6 @@
 import { defineUserConfig, PageHeader } from 'vuepress'
 import { viteBundler } from '@vuepress/bundler-vite'
-import { themeClassic } from '@vuepress/theme-classic'
+import { defaultTheme } from '@vuepress/theme-default'
 import { path } from '@vuepress/utils'
 
 import { registerComponentsPlugin } from '@vuepress/plugin-register-components'
@@ -25,7 +25,9 @@ export default defineUserConfig({
     ['link', { rel: 'icon', href: '/favicon.ico', sizes: 'any' }],
   ],
 
-  bundler: viteBundler(),
+  // The theme helper imports a VuePress `@temp` module, which only resolves when
+  // it is bundled into the SSR build rather than loaded from node_modules.
+  bundler: viteBundler({ viteOptions: { ssr: { noExternal: ['@vuepress/theme-helper'] } } }),
 
   extendsPage(page, app) {
     const fixedHeaders = page.headers || []
@@ -34,28 +36,35 @@ export default defineUserConfig({
     page.headers = fixedHeaders;
   },
 
-  theme: themeClassic({
+  theme: defaultTheme({
     logo: '/logo.svg',
 
-    repo: "SierraSoftworks/mail-backup",
-    docsDir: 'docs',
-    navbar: [
+    socialLinks: [
+      { icon: "github", link: "https://github.com/SierraSoftworks/mail-backup" },
+    ],
+
+    editLink: {
+      pattern: "https://github.com/SierraSoftworks/mail-backup/edit/main/docs/:path",
+      text: "Edit this page on GitHub",
+    },
+
+    nav: [
       {
         text: "Getting Started",
         link: "/guide/README.md",
       },
       {
         text: "Advanced",
-        children: [
-          '/advanced/filters.md',
-          '/advanced/storage-layout.md'
+        items: [
+          { link: '/advanced/filters.md' },
+          { link: '/advanced/storage-layout.md' }
         ]
       },
       {
         text: "Reference",
-        children: [
-          '/reference/config.md',
-          '/reference/cli.md'
+        items: [
+          { link: '/reference/config.md' },
+          { link: '/reference/cli.md' }
         ]
       },
       {
@@ -69,25 +78,25 @@ export default defineUserConfig({
       '/': [
         {
           text: "Getting Started",
-          children: [
-            '/guide/README.md',
-            '/guide/daemon.md',
-            '/guide/restore.md',
-            '/guide/telemetry.md'
+          items: [
+            { link: '/guide/README.md' },
+            { link: '/guide/daemon.md' },
+            { link: '/guide/restore.md' },
+            { link: '/guide/telemetry.md' }
           ]
         },
         {
           text: "Reference",
-          children: [
-            '/reference/config.md',
-            '/reference/cli.md'
+          items: [
+            { link: '/reference/config.md' },
+            { link: '/reference/cli.md' }
           ]
         },
         {
           text: "Advanced",
-          children: [
-            '/advanced/filters.md',
-            '/advanced/storage-layout.md'
+          items: [
+            { link: '/advanced/filters.md' },
+            { link: '/advanced/storage-layout.md' }
           ]
         }
       ],

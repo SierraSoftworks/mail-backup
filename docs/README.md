@@ -1,12 +1,14 @@
 ---
-home: true
+type: home
 
-heroImage: /logo.svg
-heroText: Mail Backup
-
-actions:
-    - text: Get Started
-      link: /guide/
+hero:
+    name: Mail Backup
+    tagline: Automatically backup your JMAP mailboxes to a local git repository.
+    image: /logo.svg
+    actions:
+        - theme: brand
+          text: Get Started
+          link: /guide/
 
 features:
     - title: Daily Snapshots
