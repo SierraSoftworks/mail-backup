@@ -2725,9 +2725,9 @@ dependencies = [
 
 [[package]]
 name = "jmap-client"
-version = "0.4.4"
+version = "0.4.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2d33af38bf07fa99543baf5c8e17f7df014a0dd02bd18f14ecd34d529d51eb95"
+checksum = "3280debcc329483dc2d9ce0c38f1f82aef334df408a89085919effa79a39bf16"
 dependencies = [
  "ahash",
  "async-stream",
